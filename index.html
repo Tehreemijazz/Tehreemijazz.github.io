@@ -1,270 +1,1159 @@
 <!doctype html>
 <html lang="en">
- <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tehreem Ijaz | Computer Science Graduate</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2312a0ff'/%3E%3Ctext x='50' y='60' font-size='52' text-anchor='middle' fill='white' font-family='DM Sans, sans-serif'%3ETI%3C/text%3E%3C/svg%3E">
+  <title>Tehreem Ijaz | CS 26</title>
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2312a0ff'/%3E%3Ctext x='50' y='60' font-size='52' text-anchor='middle' fill='white' font-family='DM Sans, sans-serif'%3ETI%3C/text%3E%3C/svg%3E"
+  >
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+    rel="stylesheet"
+  >
+
   <style>
-    :root { --ink: #071426; --panel: #0d223d; --line: rgba(145, 196, 255, .16); --blue: #4eb9ff; }
-    html { scroll-behavior: smooth; }
-    body { font-family: "DM Sans", sans-serif; color: #e8f3ff; overflow-x: hidden; }
+    :root {
+      --ink: #071426;
+      --panel: #0d223d;
+      --line: rgba(145, 196, 255, .16);
+      --blue: #4eb9ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: #e8f3ff;
+      overflow-x: hidden;
+    }
+
     .site-shell {
       min-height: calc(100 * min(var(--vh, 1vh), 1vh));
       background-color: #071426;
-      background-image: radial-gradient(circle at top left, rgba(78, 185, 255, .08), transparent 32%);
+      background-image:
+        radial-gradient(circle at top left, rgba(78, 185, 255, .08), transparent 32%);
     }
+
     .site-shell::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none;
-      background: radial-gradient(circle at 80% 0%, rgba(16, 122, 204, .18), transparent 30%),
-                  radial-gradient(circle at 0% 60%, rgba(46, 98, 185, .14), transparent 28%);
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(16, 122, 204, .18), transparent 30%),
+        radial-gradient(circle at 0% 60%, rgba(46, 98, 185, .14), transparent 28%);
       z-index: 0;
     }
-    .content-layer { position: relative; z-index: 1; }
-    .nav-glass { background: rgba(7, 20, 38, .83); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
-    .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; font-weight: 700; color: #82ccff; }
-    .display { font-family: "Fraunces", serif; }
-    .rule { height: 1px; background: linear-gradient(90deg, #4eb9ff, transparent); }
-    .glass-card { background: rgba(13, 34, 61, .82); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
-    .project-card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-    .soft-panel { background: linear-gradient(135deg, rgba(78, 185, 255, .10), rgba(7, 20, 38, .82)); border: 1px solid rgba(126, 206, 255, .14); }
-    .cert-list li { white-space: nowrap; }
-    .skill-card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
-    .skill-card:hover, .skill-card:focus-within { transform: translateY(-4px); border-color: rgba(110, 196, 255, .32); box-shadow: 0 12px 26px rgba(0, 0, 0, .16); background-color: rgba(15, 39, 67, .92); }
-    .project-card:hover, .project-card:focus-within { transform: translateY(-5px); border-color: rgba(110, 196, 255, .48); box-shadow: 0 22px 50px rgba(0, 0, 0, .25); }
-    .nav-link { color: #b8d1ed; transition: color .2s ease; }
-    .nav-link:hover, .nav-link:focus { color: #ffffff; }
-    .focus-ring:focus-visible { outline: 3px solid #77caff; outline-offset: 3px; }
-    .hero-image { filter: saturate(.8) contrast(1.08); }
-    .fade-up { animation: fadeUp .7s ease both; }
-    .delay-1 { animation-delay: .12s; } .delay-2 { animation-delay: .24s; } .delay-3 { animation-delay: .36s; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fade-up { animation: none; } .project-card { transition: none; } }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-glass {
+      background: rgba(7, 20, 38, .83);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-weight: 700;
+      color: #82ccff;
+    }
+
+    .display {
+      font-family: "Fraunces", serif;
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, #4eb9ff, transparent);
+    }
+
+    .glass-card {
+      background: rgba(13, 34, 61, .82);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .project-card {
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .soft-panel {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(78, 185, 255, .10),
+          rgba(7, 20, 38, .82)
+        );
+      border: 1px solid rgba(126, 206, 255, .14);
+    }
+
+    .cert-list li {
+      white-space: nowrap;
+    }
+
+    .skill-card {
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+    }
+
+    .skill-card:hover,
+    .skill-card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(110, 196, 255, .32);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .16);
+      background-color: rgba(15, 39, 67, .92);
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-5px);
+      border-color: rgba(110, 196, 255, .48);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .25);
+    }
+
+    .nav-link {
+      color: #b8d1ed;
+      transition: color .2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: #ffffff;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid #77caff;
+      outline-offset: 3px;
+    }
+
+    .hero-image {
+      filter: saturate(.8) contrast(1.08);
+    }
+
+    .fade-up {
+      animation: fadeUp .7s ease both;
+    }
+
+    .delay-1 {
+      animation-delay: .12s;
+    }
+
+    .delay-2 {
+      animation-delay: .24s;
+    }
+
+    .delay-3 {
+      animation-delay: .36s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .fade-up {
+        animation: none;
+      }
+
+      .project-card {
+        transition: none;
+      }
+    }
   </style>
- </head>
- <body data-template-id="__page-root">
+
+</head>
+
+<body data-template-id="__page-root">
+
   <div class="site-shell w-full">
-   <div class="content-layer">
-    <header class="nav-glass sticky top-0 z-50">
-     <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Primary navigation"><a href="#home" class="focus-ring flex items-center gap-3 rounded-md"> <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-300/40 bg-sky-400/10 font-bold text-sky-200">TI</span> <span class="canva-text hidden font-semibold tracking-wide text-white sm:block">Tehreem Ijaz</span> </a> <button id="menu-toggle" type="button" class="focus-ring rounded-md p-2 text-sky-100 md:hidden" aria-label="Open navigation menu" aria-expanded="false"> <i data-lucide="menu"></i> </button>
-      <div id="nav-links" class="hidden absolute left-0 top-full w-full border-b border-sky-200/10 bg-[#071426] px-5 py-5 md:static md:flex md:w-auto md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0"><a class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0" href="#about">About</a> <a class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0" href="#skills">Skills</a> <a class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0" href="#work">Work</a> <a class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0" href="#github">GitHub</a> <a class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0" href="#contact">Contact</a>
+<div class="content-layer">
+
+  <!-- NAVIGATION -->
+  <header class="nav-glass sticky top-0 z-50">
+
+    <nav
+      class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"
+      aria-label="Primary navigation"
+    >
+
+      <a
+        href="#home"
+        class="focus-ring flex items-center gap-3 rounded-md"
+      >
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-300/40 bg-sky-400/10 font-bold text-sky-200"
+        >
+          TI
+        </span>
+
+        <span class="hidden font-semibold tracking-wide text-white sm:block">
+          Tehreem Ijaz
+        </span>
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="focus-ring rounded-md p-2 text-sky-100 md:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div
+        id="nav-links"
+        class="hidden absolute left-0 top-full w-full border-b border-sky-200/10 bg-[#071426] px-5 py-5 md:static md:flex md:w-auto md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0"
+      >
+        <a
+          class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0"
+          href="#about"
+        >
+          About
+        </a>
+
+        <a
+          class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0"
+          href="#skills"
+        >
+          Skills
+        </a>
+
+        <a
+          class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0"
+          href="#work"
+        >
+          Work
+        </a>
+
+        <a
+          class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0"
+          href="#github"
+        >
+          GitHub
+        </a>
+
+        <a
+          class="nav-link focus-ring block rounded py-2 text-sm font-medium md:inline md:p-0"
+          href="#contact"
+        >
+          Contact
+        </a>
       </div>
-     </nav>
-    </header>
-    <main>
-     <section id="home" class="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:pb-28 lg:pt-24">
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section
+      id="home"
+      class="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:pb-28 lg:pt-24"
+    >
+
       <div>
-       <p class="canva-text eyebrow fade-up">Computer Science Graduate</p>
-       <h1 class="canva-text display fade-up delay-1 mt-4 max-w-3xl text-white">Tehreem Ijaz</h1>
-       <p class="canva-text fade-up delay-1 mt-5 max-w-2xl text-xl font-medium text-sky-200 sm:text-2xl">Software developer building thoughtful solutions at the intersection of AI, data, and modern web technologies.</p>
-       <p class="canva-text fade-up delay-2 mt-6 max-w-2xl leading-8 text-slate-300">Recent Computer Science graduate with experience in Java, Python, C++, web development, databases, and machine learning. I’m focused on creating reliable, user-centered applications and contributing to meaningful projects.</p>
-       <div class="fade-up delay-3 mt-9 flex flex-wrap gap-3"><a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10" href="#contact"> <i data-lucide="send" width="17" height="17"></i> Contact</a> <a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10" href="https://www.linkedin.com/in/tehreem-ijaz-2b82b0310/" target="_blank" rel="noopener noreferrer"> <i data-lucide="linkedin" width="17" height="17"></i> LinkedIn</a> <a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10" href="https://github.com/Tehreemijazz" target="_blank" rel="noopener noreferrer"> <i data-lucide="github" width="17" height="17"></i> GitHub</a>
-       </div>
+
+        <p class="eyebrow fade-up">
+          Computer Science Graduate
+        </p>
+
+        <h1 class="display fade-up delay-1 mt-4 max-w-3xl text-white">
+          Tehreem Ijaz
+        </h1>
+
+        <p
+          class="fade-up delay-1 mt-5 max-w-2xl text-xl font-medium text-sky-200 sm:text-2xl"
+        >
+          Building intelligent AI agents, automation systems, and modern software solutions.
+        </p>
+
+        <p
+          class="fade-up delay-2 mt-6 max-w-2xl leading-8 text-slate-300"
+        >
+          Recent Computer Science graduate focused on AI engineering and automation.
+          I build practical applications using artificial intelligence,
+          modern web technologies, databases, and software engineering principles.
+        </p>
+
+        <div class="fade-up delay-3 mt-9 flex flex-wrap gap-3">
+
+          <a
+            class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10"
+            href="#contact"
+          >
+            <i data-lucide="send" width="17" height="17"></i>
+            Contact
+          </a>
+
+          <a
+            class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10"
+            href="https://www.linkedin.com/in/tehreem-ijaz-2b82b0310/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i data-lucide="linkedin" width="17" height="17"></i>
+            LinkedIn
+          </a>
+
+          <a
+            class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10"
+            href="https://github.com/Tehreemijazz"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i data-lucide="github" width="17" height="17"></i>
+            GitHub
+          </a>
+
+        </div>
+
       </div>
+
       <aside class="relative mx-auto w-full max-w-md">
-       <div class="absolute -inset-6 rounded-full bg-sky-400/10 blur-3xl"></div>
-         <div class="glass-card relative overflow-hidden rounded-3xl p-3"><img data-template-id="profile-photo" loading="lazy" class="canva-image hero-image h-[420px] w-full rounded-2xl object-cover" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Computer science code workspace">
-        <div class="absolute bottom-7 left-7 right-7 rounded-xl border border-white/15 bg-[#071426]/85 p-4 backdrop-blur">
-         <p class="canva-text eyebrow">Computer Scientist</p>
-         <p class="canva-text mt-1 font-medium text-white">Focused on AI-enhanced solutions, mobile product design, and reliable system architecture.</p>
+
+        <div
+          class="absolute -inset-6 rounded-full bg-sky-400/10 blur-3xl"
+        ></div>
+
+        <div class="glass-card relative overflow-hidden rounded-3xl p-3">
+
+          <img
+            data-template-id="profile-photo"
+            loading="lazy"
+            class="hero-image h-[420px] w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+            alt="Computer science code workspace"
+          >
+
+          <div
+            class="absolute bottom-7 left-7 right-7 rounded-xl border border-white/15 bg-[#071426]/85 p-4 backdrop-blur"
+          >
+
+            <p class="eyebrow">
+              AI & Software Engineering
+            </p>
+
+            <p class="mt-1 font-medium text-white">
+              Focused on AI agents, automation, intelligent applications,
+              and reliable system architecture.
+            </p>
+
+          </div>
+
         </div>
-       </div>
+
       </aside>
-     </section>
-     <section id="about" class="border-y border-sky-100/10 bg-[#091a31]/80">
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr]">
-       <div>
-        <p class="canva-text eyebrow">About</p>
-        <h2 class="canva-text display mt-3 text-white">Professional summary</h2>
-        <div class="rule mt-6 w-24"></div>
-        <p class="canva-text mt-7 max-w-xl leading-8 text-slate-300">Recent Computer Science graduate with strong knowledge of software development, data structures, algorithms, database management, machine learning, and web technologies. Experienced in building academic and personal projects using Java, Python, C++, HTML, CSS, JavaScript, SQL, and Linux.</p>
-        <p class="canva-text mt-6 max-w-xl leading-8 text-slate-300">Passionate about problem-solving, software engineering, artificial intelligence, and data analytics. Seeking entry-level roles in software engineering, data analysis, AI engineering, or IT.</p>
-       </div>
-       <div class="canva-panel glass-card rounded-2xl p-6 sm:p-8">
-        <p class="canva-text eyebrow">Education</p>
-        <h3 class="canva-text mt-3 font-semibold text-white">Academic history</h3>
-        <div class="mt-7 space-y-6 border-l border-sky-300/25 pl-5">
-         <div class="relative">
-          <span class="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-sky-300"></span>
-          <p class="canva-text font-semibold text-sky-100">University of Engineering and Technology, Taxila</p>
-          <p class="canva-text mt-1 text-sm leading-6 text-slate-300">BS in Computer Science | 2022 – 2026</p>
-         </div>
-         <div class="relative">
-          <span class="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-sky-700"></span>
-          <p class="canva-text font-semibold text-sky-100">Punjab College</p>
-          <p class="canva-text mt-1 text-sm leading-6 text-slate-300">ICS | 2020 – 2022</p>
-         </div>
-         <div class="relative">
-          <span class="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-sky-800"></span>
-          <p class="canva-text font-semibold text-sky-100">Al-Ghazali School</p>
-          <p class="canva-text mt-1 text-sm leading-6 text-slate-300">Matriculation | 2018 – 2020</p>
-         </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section
+      id="about"
+      class="border-y border-sky-100/10 bg-[#091a31]/80"
+    >
+
+      <div
+        class="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr]"
+      >
+
+        <div>
+
+          <p class="eyebrow">
+            About
+          </p>
+
+          <h2 class="display mt-3 text-white">
+            Professional summary
+          </h2>
+
+          <div class="rule mt-6 w-24"></div>
+
+          <p class="mt-7 max-w-xl leading-8 text-slate-300">
+            Computer Science graduate with strong foundations in software
+            development, artificial intelligence, machine learning,
+            databases, and modern web technologies.
+          </p>
+
+          <p class="mt-6 max-w-xl leading-8 text-slate-300">
+            My current focus is AI engineering and automation, particularly
+            building intelligent agents that can understand context,
+            remember information, use tools, and automate useful tasks.
+          </p>
+
         </div>
-       </div>
-       <div class="canva-panel glass-card rounded-2xl p-6 sm:p-8">
-        <p class="canva-text eyebrow">Certifications</p>
-        <h3 class="canva-text mt-3 font-semibold text-white">Professional development</h3>
-        <ul class="cert-list mt-7 space-y-3 text-slate-300 text-sm leading-6 pl-5 list-disc">
-         <li>Meta Full Stack Developer: Front-End & Back-End from Scratch — Coursera</li>
-         <li>Python for Everybody — Coursera</li>
-         <li>Google Prompting Essentials — Coursera</li>
-         <li>Google AI Essentials — Coursera</li>
-        </ul>
-       </div>
+
+        <!-- EDUCATION -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+
+          <p class="eyebrow">
+            Education
+          </p>
+
+          <h3 class="mt-3 font-semibold text-white">
+            Academic history
+          </h3>
+
+          <div class="mt-7 space-y-6 border-l border-sky-300/25 pl-5">
+
+            <div class="relative">
+
+              <span
+                class="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-sky-300"
+              ></span>
+
+              <p class="font-semibold text-sky-100">
+                University of Engineering and Technology, Taxila
+              </p>
+
+              <p class="mt-1 text-sm leading-6 text-slate-300">
+                BS in Computer Science | 2022 – 2026
+              </p>
+
+            </div>
+
+            <div class="relative">
+
+              <span
+                class="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-sky-700"
+              ></span>
+
+              <p class="font-semibold text-sky-100">
+                Punjab College
+              </p>
+
+              <p class="mt-1 text-sm leading-6 text-slate-300">
+                ICS | 2020 – 2022
+              </p>
+
+            </div>
+
+            <div class="relative">
+
+              <span
+                class="absolute -left-[26px] top-1 h-3 w-3 rounded-full bg-sky-800"
+              ></span>
+
+              <p class="font-semibold text-sky-100">
+                Al-Ghazali School
+              </p>
+
+              <p class="mt-1 text-sm leading-6 text-slate-300">
+                Matriculation | 2018 – 2020
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+
+          <p class="eyebrow">
+            Certifications
+          </p>
+
+          <h3 class="mt-3 font-semibold text-white">
+            Professional development
+          </h3>
+
+          <ul class="cert-list mt-7 list-disc space-y-3 pl-5 text-sm leading-6 text-slate-300">
+
+            <li>
+              Meta Full Stack Developer: Front-End & Back-End from Scratch — Coursera
+            </li>
+
+            <li>
+              Python for Everybody — Coursera
+            </li>
+
+            <li>
+              Google Prompting Essentials — Coursera
+            </li>
+
+            <li>
+              Google AI Essentials — Coursera
+            </li>
+
+          </ul>
+
+        </div>
+
       </div>
-     </section>
-     <section id="skills" class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-      <p class="canva-text eyebrow">Technical skills</p>
-      <h2 class="canva-text display mt-3 text-white">Core competencies</h2>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section
+      id="skills"
+      class="mx-auto max-w-7xl px-5 py-20 sm:px-8"
+    >
+
+      <p class="eyebrow">
+        Technical skills
+      </p>
+
+      <h2 class="display mt-3 text-white">
+        Core competencies
+      </h2>
+
       <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-       <article class="canva-card glass-card skill-card rounded-2xl p-6">
-        <i data-lucide="code-2" class="mb-5 text-sky-300"></i>
-        <h3 class="canva-text font-semibold text-white">Programming</h3>
-        <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Java, Python, C++, JavaScript, HTML, CSS</p>
-       </article>
-       <article class="canva-card glass-card skill-card rounded-2xl p-6">
-        <i data-lucide="database" class="mb-5 text-sky-300"></i>
-        <h3 class="canva-text font-semibold text-white">Databases</h3>
-        <p class="canva-text mt-3 text-sm leading-6 text-slate-300">MySQL, SQLite, Microsoft SQL Server, MySQL Workbench</p>
-       </article>
-       <article class="canva-card glass-card skill-card rounded-2xl p-6">
-        <i data-lucide="brain-circuit" class="mb-5 text-sky-300"></i>
-        <h3 class="canva-text font-semibold text-white">AI / ML</h3>
-        <p class="canva-text mt-3 text-sm leading-6 text-slate-300">TensorFlow, TensorFlow Lite, NLP basics, CNN, ML Kit, Python data analytics</p>
-       </article>
-       <article class="canva-card glass-card skill-card rounded-2xl p-6">
-        <i data-lucide="wrench" class="mb-5 text-sky-300"></i>
-        <h3 class="canva-text font-semibold text-white">Tools</h3>
-        <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Git, GitHub, Android Studio, VS Code, Ubuntu, Google Colab, Tableau, Power BI</p>
-       </article>
+
+        <article class="glass-card skill-card rounded-2xl p-6">
+
+          <i
+            data-lucide="brain-circuit"
+            class="mb-5 text-sky-300"
+          ></i>
+
+          <h3 class="font-semibold text-white">
+            AI & Automation
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-300">
+            AI Agents, Gemini, LLM applications, tool calling,
+            memory systems, prompt engineering, AI automation
+          </p>
+
+        </article>
+
+        <article class="glass-card skill-card rounded-2xl p-6">
+
+          <i
+            data-lucide="code-2"
+            class="mb-5 text-sky-300"
+          ></i>
+
+          <h3 class="font-semibold text-white">
+            Programming
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-300">
+            Python, TypeScript, JavaScript, Java, C++, HTML, CSS
+          </p>
+
+        </article>
+
+        <article class="glass-card skill-card rounded-2xl p-6">
+
+          <i
+            data-lucide="server"
+            class="mb-5 text-sky-300"
+          ></i>
+
+          <h3 class="font-semibold text-white">
+            Web & Backend
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-300">
+            Next.js, React, FastAPI, REST APIs, Prisma,
+            PostgreSQL, SQLite
+          </p>
+
+        </article>
+
+        <article class="glass-card skill-card rounded-2xl p-6">
+
+          <i
+            data-lucide="wrench"
+            class="mb-5 text-sky-300"
+          ></i>
+
+          <h3 class="font-semibold text-white">
+            Tools & Platforms
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-300">
+            Git, GitHub, Vercel, VS Code, Android Studio,
+            Ubuntu, Google Colab, Tableau, Power BI
+          </p>
+
+        </article>
+
       </div>
-     </section>
-     <section id="work" class="border-y border-sky-100/10 bg-[#091a31]/80">
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section
+      id="work"
+      class="border-y border-sky-100/10 bg-[#091a31]/80"
+    >
+
       <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-       <p class="canva-text eyebrow">Featured work</p>
-       <h2 class="canva-text display mt-3 text-white">Projects and achievements</h2>
-       <article class="canva-panel glass-card mt-10 overflow-hidden rounded-3xl">
-        <div class="grid lg:grid-cols-[1.3fr_.7fr]">
-         <div class="p-7 sm:p-10">
-          <p class="canva-text eyebrow">Final year project</p>
-          <h3 class="canva-text display mt-3 text-white">SafeStream – AI-Based Content Streaming App</h3>
-          <p class="canva-text mt-5 max-w-3xl leading-8 text-slate-300">Built a Flutter mobile app that estimates age via on-device face analysis and filters YouTube content dynamically. The solution prioritizes privacy by processing biometric data locally and reduces API usage with intelligent caching.</p>
-          <div class="mt-7 flex flex-wrap gap-2"><span class="canva-tag rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">Flutter</span> <span class="canva-tag rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">TensorFlow Lite</span> <span class="canva-tag rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">ML Kit</span> <span class="canva-tag rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">SQLite</span>
-          </div><a class="canva-link focus-ring mt-8 inline-flex items-center gap-2 rounded font-semibold text-sky-200 hover:text-white" href="https://github.com/Tehreemijazz/SafeStream-AI-Powered-Age-Verification-and-YouTube-Content-Filtering" target="_blank" rel="noopener noreferrer"><i data-lucide="arrow-up-right" width="18" height="18"></i> View project</a>
-         </div>
-         <div class="flex flex-col justify-center gap-5 border-t border-sky-100/10 bg-sky-400/5 p-7 lg:border-l lg:border-t-0 sm:p-10">
-          <div>
-           <p class="canva-text display text-sky-200">70%</p>
-           <p class="canva-text mt-1 text-sm text-slate-300">API request reduction through efficient caching.</p>
+
+        <p class="eyebrow">
+          Featured work
+        </p>
+
+        <h2 class="display mt-3 text-white">
+          Projects and achievements
+        </h2>
+
+        <!-- PERSONAL AI AGENT - FEATURED -->
+        <article class="glass-card mt-10 overflow-hidden rounded-3xl">
+
+          <div class="grid lg:grid-cols-[1.3fr_.7fr]">
+
+            <div class="p-7 sm:p-10">
+
+              <p class="eyebrow">
+                AI Engineering Project
+              </p>
+
+              <h3 class="display mt-3 text-white">
+                Personal AI Automation Agent
+              </h3>
+
+              <p class="mt-5 max-w-3xl leading-8 text-slate-300">
+                Built an intelligent personal AI assistant that goes beyond
+                traditional chatbots by understanding user context,
+                maintaining long-term memory, managing conversations,
+                calling AI-powered tools, and performing personalized
+                tasks.
+              </p>
+
+              <p class="mt-5 max-w-3xl leading-8 text-slate-300">
+                The system includes secure authentication, PostgreSQL
+                persistence, profile management, memory extraction,
+                conversation history, web search, agent activity logging,
+                rate limiting, input validation, and controlled tool
+                execution.
+              </p>
+
+              <div class="mt-7 flex flex-wrap gap-2">
+
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">
+                  Next.js
+                </span>
+
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">
+                  TypeScript
+                </span>
+
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">
+                  Google Gemini
+                </span>
+
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">
+                  Prisma
+                </span>
+
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">
+                  PostgreSQL
+                </span>
+
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-sky-100">
+                  AI Agents
+                </span>
+
+              </div>
+
+              <div class="mt-8 flex flex-wrap gap-4">
+
+                <a
+                  class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10"
+                  href="https://personal-ai-agent-one.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i
+                    data-lucide="external-link"
+                    width="18"
+                    height="18"
+                  ></i>
+
+                  Live Demo
+                </a>
+
+                <a
+                  class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-5 py-3 font-semibold text-sky-100 hover:bg-sky-100/10"
+                  href="https://github.com/Tehreemijazz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i
+                    data-lucide="github"
+                    width="18"
+                    height="18"
+                  ></i>
+
+                  GitHub
+                </a>
+
+              </div>
+
+            </div>
+
+            <div
+              class="flex flex-col justify-center gap-5 border-t border-sky-100/10 bg-sky-400/5 p-7 lg:border-l lg:border-t-0 sm:p-10"
+            >
+
+              <div>
+
+                <p class="display text-sky-200">
+                  AI Agent
+                </p>
+
+                <p class="mt-1 text-sm text-slate-300">
+                  Personalized AI assistant with memory,
+                  tools, and context awareness.
+                </p>
+
+              </div>
+
+              <div>
+
+                <p class="display text-sky-200">
+                  Persistent
+                </p>
+
+                <p class="mt-1 text-sm text-slate-300">
+                  User profiles, memories, conversations,
+                  and agent activity stored in PostgreSQL.
+                </p>
+
+              </div>
+
+              <div>
+
+                <p class="display text-sky-200">
+                  Production
+                </p>
+
+                <p class="mt-1 text-sm text-slate-300">
+                  Deployed web application with authentication,
+                  validation, rate limiting, and secure API routes.
+                </p>
+
+              </div>
+
+            </div>
+
           </div>
-          <div>
-           <p class="canva-text display text-sky-200">Local-only</p>
-           <p class="canva-text mt-1 text-sm text-slate-300">On-device biometric processing to protect privacy.</p>
-          </div>
-         </div>
+
+        </article>
+
+        <!-- OTHER PROJECTS -->
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+
+          <article class="glass-card project-card rounded-2xl p-6">
+
+            <i
+              data-lucide="shield-check"
+              class="text-sky-300"
+            ></i>
+
+            <h3 class="mt-5 font-semibold text-white">
+              SafeStream – AI Content Streaming App
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-slate-300">
+              Flutter application using on-device face analysis
+              for age estimation and content filtering while
+              keeping biometric processing local.
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+
+              <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-sky-100">
+                Flutter
+              </span>
+
+              <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-sky-100">
+                TensorFlow Lite
+              </span>
+
+              <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-sky-100">
+                ML Kit
+              </span>
+
+            </div>
+
+            <a
+              class="focus-ring mt-6 inline-flex items-center gap-2 font-semibold text-sky-200 hover:text-white"
+              href="https://github.com/Tehreemijazz/SafeStream-AI-Powered-Age-Verification-and-YouTube-Content-Filtering"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View project
+              <i data-lucide="arrow-up-right" width="17"></i>
+            </a>
+
+          </article>
+
+          <article class="glass-card project-card rounded-2xl p-6">
+
+            <i
+              data-lucide="terminal"
+              class="text-sky-300"
+            ></i>
+
+            <h3 class="mt-5 font-semibold text-white">
+              Compiler Tokenizer
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-slate-300">
+              Java GUI application for lexical analysis,
+              syntax highlighting, and symbol table generation.
+            </p>
+
+          </article>
+
+          <article class="glass-card project-card rounded-2xl p-6">
+
+            <i
+              data-lucide="shield"
+              class="text-sky-300"
+            ></i>
+
+            <h3 class="mt-5 font-semibold text-white">
+              Spam-Ham Classifier
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-slate-300">
+              Machine learning project using NLP techniques
+              to classify messages as spam or legitimate.
+            </p>
+
+          </article>
+
         </div>
-       </article>
-       <div class="mt-6 grid gap-5 md:grid-cols-3">
-        <article class="canva-card project-card glass-card rounded-2xl p-6">
-         <i data-lucide="terminal" class="text-sky-300"></i>
-         <h3 class="canva-text mt-5 font-semibold text-white">Compiler Tokenizer</h3>
-         <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Java GUI application for lexical analysis, syntax highlighting, and symbol table generation.</p>
-        </article>
-        <article class="canva-card project-card glass-card rounded-2xl p-6">
-         <i data-lucide="shield-check" class="text-sky-300"></i>
-         <h3 class="canva-text mt-5 font-semibold text-white">Spam-Ham Classifier</h3>
-         <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Machine learning model using NLP techniques to classify messages as spam or not spam.</p>
-        </article>
-        <article class="canva-card project-card glass-card rounded-2xl p-6">
-         <i data-lucide="bar-chart-3" class="text-sky-300"></i>
-         <h3 class="canva-text mt-5 font-semibold text-white">Interactive Dashboards</h3>
-         <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Created data visualization dashboards with Tableau, Power BI, and Excel for analysis and reporting.</p>
-        </article>
-       </div>
-       <div class="mt-6 grid gap-5 md:grid-cols-3">
-        <article class="canva-card project-card glass-card rounded-2xl p-6">
-         <i data-lucide="globe" class="text-sky-300"></i>
-         <h3 class="canva-text mt-5 font-semibold text-white">Web Projects</h3>
-         <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Responsive travel website and two-way communication portal built with HTML, CSS, and JavaScript.</p>
-        </article>
-        <article class="canva-card project-card glass-card rounded-2xl p-6">
-         <i data-lucide="lock" class="text-sky-300"></i>
-         <h3 class="canva-text mt-5 font-semibold text-white">Secure Login System</h3>
-         <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Password hashing, salting, and session management for protected user authentication.</p>
-        </article>
-        <article class="canva-card project-card glass-card rounded-2xl p-6">
-         <i data-lucide="layout" class="text-sky-300"></i>
-         <h3 class="canva-text mt-5 font-semibold text-white">Game Development</h3>
-         <p class="canva-text mt-3 text-sm leading-6 text-slate-300">Built console and interactive games including Tic Tac Toe and an endless wheel score tracker.</p>
-        </article>
-       </div>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+
+          <article class="glass-card project-card rounded-2xl p-6">
+
+            <i
+              data-lucide="globe"
+              class="text-sky-300"
+            ></i>
+
+            <h3 class="mt-5 font-semibold text-white">
+              Web Projects
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-slate-300">
+              Responsive web applications and communication
+              portals built with HTML, CSS, and JavaScript.
+            </p>
+
+          </article>
+
+          <article class="glass-card project-card rounded-2xl p-6">
+
+            <i
+              data-lucide="lock"
+              class="text-sky-300"
+            ></i>
+
+            <h3 class="mt-5 font-semibold text-white">
+              Secure Login System
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-slate-300">
+              Authentication system implementing password hashing,
+              salting, and session management.
+            </p>
+
+          </article>
+
+          <article class="glass-card project-card rounded-2xl p-6">
+
+            <i
+              data-lucide="bar-chart-3"
+              class="text-sky-300"
+            ></i>
+
+            <h3 class="mt-5 font-semibold text-white">
+              Interactive Dashboards
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-slate-300">
+              Data visualization dashboards created using
+              Tableau, Power BI, and Excel for analysis and reporting.
+            </p>
+
+          </article>
+
+        </div>
+
       </div>
-     </section>
-     <section id="github" class="mx-auto max-w-7xl px-5 pb-4 sm:px-8">
+
+    </section>
+
+    <!-- GITHUB -->
+    <section
+      id="github"
+      class="mx-auto max-w-7xl px-5 pb-4 sm:px-8"
+    >
+
       <div class="soft-panel rounded-3xl p-8 sm:p-10">
-       <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-        <div class="max-w-2xl">
-         <p class="canva-text eyebrow">GitHub profile</p>
-         <h2 class="canva-text display mt-3 text-white">Explore repositories, code samples, and ongoing development work</h2>
-         <p class="canva-text mt-5 leading-8 text-slate-300">My GitHub profile highlights practical projects in machine learning, mobile development, and software engineering. It reflects my continuous learning, experimentation, and commitment to building strong technical solutions.</p>
-        </div>
-        <div class="rounded-2xl border border-sky-100/20 bg-[#071426]/80 p-6 shadow-lg shadow-sky-950/20">
-         <div class="flex items-center gap-3">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-300/30 bg-sky-400/10 text-sky-200"><i data-lucide="github" width="22" height="22"></i></div>
-          <div>
-           <p class="font-semibold text-white">Tehreemijazz</p>
-           <p class="text-sm text-slate-300">Open-source work and project portfolio</p>
+
+        <div
+          class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
+        >
+
+          <div class="max-w-2xl">
+
+            <p class="eyebrow">
+              GitHub profile
+            </p>
+
+            <h2 class="display mt-3 text-white">
+              Explore repositories, code samples, and ongoing development work
+            </h2>
+
+            <p class="mt-5 leading-8 text-slate-300">
+              My GitHub profile highlights practical projects in
+              artificial intelligence, machine learning, mobile development,
+              and software engineering.
+            </p>
+
           </div>
-         </div>
-         <div class="mt-6 flex flex-wrap gap-3">
-          <a class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-4 py-2.5 font-semibold text-sky-100 hover:bg-sky-100/10" href="https://github.com/Tehreemijazz" target="_blank" rel="noopener noreferrer"><i data-lucide="github" width="16" height="16"></i> Visit profile</a>
-          <a class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-4 py-2.5 font-semibold text-sky-100 hover:bg-sky-100/10" href="https://github.com/Tehreemijazz?tab=repositories" target="_blank" rel="noopener noreferrer"><i data-lucide="folder-tree" width="16" height="16"></i> Repositories</a>
-         </div>
+
+          <div
+            class="rounded-2xl border border-sky-100/20 bg-[#071426]/80 p-6 shadow-lg shadow-sky-950/20"
+          >
+
+            <div class="flex items-center gap-3">
+
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-300/30 bg-sky-400/10 text-sky-200"
+              >
+                <i
+                  data-lucide="github"
+                  width="22"
+                  height="22"
+                ></i>
+              </div>
+
+              <div>
+
+                <p class="font-semibold text-white">
+                  Tehreemijazz
+                </p>
+
+                <p class="text-sm text-slate-300">
+                  Open-source work and project portfolio
+                </p>
+
+              </div>
+
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+
+              <a
+                class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-4 py-2.5 font-semibold text-sky-100 hover:bg-sky-100/10"
+                href="https://github.com/Tehreemijazz"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="github" width="16"></i>
+                Visit profile
+              </a>
+
+              <a
+                class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/20 px-4 py-2.5 font-semibold text-sky-100 hover:bg-sky-100/10"
+                href="https://github.com/Tehreemijazz?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="folder-tree" width="16"></i>
+                Repositories
+              </a>
+
+            </div>
+
+          </div>
+
         </div>
-       </div>
+
       </div>
-     </section>
-     <section id="contact" class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-      <div data-template-id="contact-panel" class="canva-panel relative overflow-hidden rounded-3xl border-2 border-sky-200/40 ring-1 ring-sky-200/20 p-8 sm:p-12">
-       <div class="absolute inset-0 opacity-30">
-        <img data-template-id="contact-background" loading="lazy" class="canva-image h-full w-full object-cover">
-       </div>
-       <div class="absolute inset-0 bg-[#071426]/85"></div>
-       <div class="relative max-w-2xl">
-        <p class="canva-text eyebrow">Professional contact</p>
-        <h2 class="canva-text display mt-3 text-white">Reach out directly</h2>
-        <p class="canva-text mt-5 leading-8 text-slate-200">For inquiries or opportunities, email <a class="text-sky-200 hover:text-white" href="mailto:tehreemijaz14@gmail.com">tehreemijaz14@gmail.com</a> or call <a class="text-sky-200 hover:text-white" href="tel:+923165371575">+92 316 5371575</a>. Based in Pakistan.</p>
-        <div class="mt-8 flex flex-wrap gap-3"><a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10" href="mailto:tehreemijaz14@gmail.com"><i data-lucide="mail" width="17" height="17"></i> Email</a> <a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10" href="https://www.linkedin.com/in/tehreem-ijaz-2b82b0310/" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin" width="17" height="17"></i> LinkedIn</a> <a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10" href="https://github.com/Tehreemijazz" target="_blank" rel="noopener noreferrer"><i data-lucide="github" width="17" height="17"></i> GitHub</a> <a class="canva-button focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10" href="tel:+923165371575"><i data-lucide="phone" width="17" height="17"></i> Call</a>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section
+      id="contact"
+      class="mx-auto max-w-7xl px-5 py-20 sm:px-8"
+    >
+
+      <div
+        class="relative overflow-hidden rounded-3xl border-2 border-sky-200/40 p-8 ring-1 ring-sky-200/20 sm:p-12"
+      >
+
+        <div class="absolute inset-0 bg-[#071426]"></div>
+
+        <div class="relative max-w-2xl">
+
+          <p class="eyebrow">
+            Professional contact
+          </p>
+
+          <h2 class="display mt-3 text-white">
+            Let's build something intelligent
+          </h2>
+
+          <p class="mt-5 leading-8 text-slate-200">
+            I'm open to opportunities in AI engineering,
+            AI automation, software development, and related
+            technology roles.
+          </p>
+
+          <p class="mt-4 leading-8 text-slate-200">
+            Email:
+            <a
+              class="text-sky-200 hover:text-white"
+              href="mailto:tehreemijaz14@gmail.com"
+            >
+              tehreemijaz14@gmail.com
+            </a>
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+
+            <a
+              class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10"
+              href="mailto:tehreemijaz14@gmail.com"
+            >
+              <i data-lucide="mail" width="17"></i>
+              Email
+            </a>
+
+            <a
+              class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10"
+              href="https://www.linkedin.com/in/tehreem-ijaz-2b82b0310/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="linkedin" width="17"></i>
+              LinkedIn
+            </a>
+
+            <a
+              class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10"
+              href="https://github.com/Tehreemijazz"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="github" width="17"></i>
+              GitHub
+            </a>
+
+            <a
+              class="focus-ring inline-flex items-center gap-2 rounded-lg border border-sky-100/25 px-5 py-3 font-semibold text-white hover:bg-white/10"
+              href="https://personal-ai-agent-one.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="bot" width="17"></i>
+              Try My AI Agent
+            </a>
+
+          </div>
+
         </div>
-       </div>
+
       </div>
-     </section>
-    </main>
-    <footer class="border-t border-sky-100/10 px-5 py-8 text-center sm:px-8">
-     <p class="canva-text text-sm text-slate-400">© 2026 Tehreem Ijaz. Designed for clarity, performance, and professional impact.</p>
-    </footer>
-   </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-sky-100/10 px-5 py-8 text-center sm:px-8">
+
+    <p class="text-sm text-slate-400">
+      © 2026 Tehreem Ijaz. Designed for clarity, performance, and professional impact.
+    </p>
+
+  </footer>
+
+</div>
+
   </div>
+
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener("DOMContentLoaded", () => {
+
       lucide.createIcons();
-      const toggle = document.getElementById('menu-toggle');
-      const links = document.getElementById('nav-links');
-      toggle.addEventListener('click', () => {
-        const open = !links.classList.contains('hidden');
-        links.classList.toggle('hidden', open);
-        toggle.setAttribute('aria-expanded', String(!open));
+
+      const toggle = document.getElementById("menu-toggle");
+      const links = document.getElementById("nav-links");
+
+      toggle.addEventListener("click", () => {
+
+        const open = !links.classList.contains("hidden");
+
+        links.classList.toggle("hidden", open);
+
+        toggle.setAttribute(
+          "aria-expanded",
+          String(!open)
+        );
+
       });
-      links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-        if (window.innerWidth < 768) {
-          links.classList.add('hidden');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      }));
+
+      links.querySelectorAll("a").forEach((link) => {
+
+        link.addEventListener("click", () => {
+
+          if (window.innerWidth < 768) {
+
+            links.classList.add("hidden");
+
+            toggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+          }
+
+        });
+
+      });
+
     });
   </script>
- </body>
+
+</body>
 </html>
